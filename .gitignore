@@ -1,0 +1,13 @@
+# local data (database + master key)
+/data/
+*.db
+*.db-shm
+*.db-wal
+master.key
+
+# build output: the frontend build lands in web/dist (embedded by Go);
+# keep the placeholder so `go build` works on a fresh clone
+/web/dist/*
+!/web/dist/.gitkeep
+/postqlite
+frontend/node_modules/

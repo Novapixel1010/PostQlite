@@ -1,0 +1,14 @@
+services:
+  postqlite:
+    build: .
+    image: postqlite:latest
+    container_name: postqlite
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      # postqlite.db and master.key live here. Back up both together:
+      # without master.key, saved API keys cannot be decrypted.
+      - ./data:/data
+    # To run as a non-root user, create ./data owned by that user first:
+    # user: "1000:1000"
